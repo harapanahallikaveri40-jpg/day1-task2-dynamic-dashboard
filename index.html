@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A responsive user dashboard with live search and status filters.">
+  <title>Dynamic User Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">OVERVIEW</p>
+      <h1>Dashboard</h1>
+      <p class="subtitle">Welcome back! Here is your user activity.</p>
+    </div>
+    <div class="profile" aria-label="Demo administrator profile">
+      <span class="avatar">A</span>
+      <span>Admin</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="stats" aria-label="User statistics">
+      <article class="stat-card">
+        <div class="stat-icon blue">👥</div>
+        <p>Total users</p>
+        <h2 id="totalUsers">0</h2>
+      </article>
+      <article class="stat-card">
+        <div class="stat-icon green">✓</div>
+        <p>Active users</p>
+        <h2 id="activeUsers">0</h2>
+      </article>
+      <article class="stat-card">
+        <div class="stat-icon orange">◷</div>
+        <p>Inactive users</p>
+        <h2 id="inactiveUsers">0</h2>
+      </article>
+    </section>
+
+    <section class="panel">
+      <div class="panel-heading">
+        <div>
+          <h2>User directory</h2>
+          <p>Search and filter your users instantly.</p>
+        </div>
+        <span class="demo-label">DEMO DATA</span>
+      </div>
+
+      <div class="toolbar">
+        <label class="search-wrap">
+          <span aria-hidden="true">⌕</span>
+          <input id="searchInput" type="search" placeholder="Search by name or email..." autocomplete="off">
+        </label>
+        <label class="filter-wrap">
+          <span class="sr-only">Filter by status</span>
+          <select id="statusFilter">
+            <option value="all">All statuses</option>
+            <option value="Active">Active</option>
+            <option value="Inactive">Inactive</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th></tr>
+          </thead>
+          <tbody id="userTable"></tbody>
+        </table>
+      </div>
+      <p id="resultsCount" class="results-count" aria-live="polite"></p>
+      <div id="noResults" class="empty-state" hidden>
+        <span>⌕</span>
+        <strong>No users found</strong>
+        <p>Try another search term or change the status filter.</p>
+      </div>
+    </section>
+    <p class="footer-note">Built with HTML, CSS and Vanilla JavaScript · No external libraries</p>
+  </main>
+</body>
+</html>

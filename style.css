@@ -1,0 +1,81 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #172033;
+  background: #f4f7fb;
+}
+
+body { min-height: 100vh; }
+.topbar {
+  background: #fff;
+  padding: 28px max(6%, calc((100% - 1120px) / 2));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #e8edf5;
+}
+.eyebrow { color: #3975dc; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; margin-bottom: 8px; }
+h1 { font-size: 28px; margin-bottom: 7px; }
+.subtitle, .panel-heading p { color: #778198; font-size: 14px; }
+.profile { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; }
+.avatar { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: #e8efff; color: #326bd0; }
+.container { width: min(1120px, 88%); margin: 34px auto; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 28px; }
+.stat-card, .panel { background: #fff; border: 1px solid #e9edf4; border-radius: 12px; box-shadow: 0 5px 18px #263b5b08; }
+.stat-card { padding: 22px; position: relative; }
+.stat-icon { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 10px; font-weight: bold; margin-bottom: 15px; }
+.blue { background: #eaf1ff; color: #3975dc; }
+.green { background: #e7f8ef; color: #19975a; }
+.orange { background: #fff3e4; color: #d98723; }
+.stat-card p { color: #778198; font-size: 13px; margin-bottom: 7px; }
+.stat-card h2 { font-size: 29px; }
+.panel { padding: 25px; }
+.panel-heading { display: flex; justify-content: space-between; align-items: center; gap: 15px; margin-bottom: 22px; }
+.panel-heading h2 { font-size: 19px; margin-bottom: 6px; }
+.demo-label { color: #3975dc; background: #edf3ff; border-radius: 20px; padding: 6px 10px; font-size: 10px; font-weight: 700; letter-spacing: .7px; }
+.toolbar { display: flex; gap: 12px; margin-bottom: 20px; }
+.search-wrap { display: flex; align-items: center; gap: 9px; flex: 1; border: 1px solid #dfe5ee; border-radius: 7px; padding: 0 12px; color: #8490a4; }
+.search-wrap input { width: 100%; border: 0; outline: 0; padding: 12px 0; font: inherit; color: #172033; }
+.filter-wrap select { min-width: 150px; padding: 12px; border: 1px solid #dfe5ee; border-radius: 7px; background: white; color: #39445a; font: inherit; }
+.search-wrap:focus-within, .filter-wrap select:focus { outline: 2px solid #b9ceff; border-color: #3975dc; }
+.table-scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+th { color: #7b8598; background: #f8faff; font-size: 11px; text-transform: uppercase; letter-spacing: .7px; }
+th, td { padding: 15px 13px; border-bottom: 1px solid #edf0f5; font-size: 13px; white-space: nowrap; }
+td { color: #59647a; }
+.user-name { color: #202b40; font-weight: 600; }
+.status { display: inline-block; padding: 5px 9px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+.status.active { color: #16834d; background: #e8f8ef; }
+.status.inactive { color: #a66a18; background: #fff3df; }
+.results-count { color: #8791a3; font-size: 12px; padding-top: 15px; }
+.empty-state { text-align: center; padding: 35px 10px; color: #7b8598; }
+.empty-state span { display: block; font-size: 30px; margin-bottom: 8px; }
+.empty-state strong { display: block; color: #263249; margin-bottom: 6px; }
+.empty-state p { font-size: 13px; }
+.footer-note { text-align: center; color: #98a1b1; font-size: 12px; padding: 24px 0; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+@media (max-width: 700px) {
+  .topbar { padding: 22px 6%; }
+  .container { width: 90%; margin: 22px auto; }
+  .stats { grid-template-columns: 1fr; gap: 12px; }
+  .stat-card { padding: 17px; display: grid; grid-template-columns: 42px 1fr; column-gap: 12px; align-items: center; }
+  .stat-icon { grid-row: span 2; margin: 0; }
+  .stat-card p { margin: 0; }
+  .stat-card h2 { font-size: 23px; }
+  .panel { padding: 18px 14px; }
+  .toolbar { flex-direction: column; }
+  .filter-wrap select { width: 100%; }
+}
+@media (max-width: 420px) {
+  h1 { font-size: 23px; }
+  .subtitle { max-width: 230px; line-height: 1.5; }
+  .profile { font-size: 12px; }
+  .panel-heading { align-items: flex-start; }
+  .demo-label { font-size: 9px; }
+}
